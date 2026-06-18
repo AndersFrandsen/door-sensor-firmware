@@ -24,7 +24,7 @@
 	input {
 		compatible = "gpio-keys";
 		sensor: sensor_0 {
-			gpios = <&gpio1 0 (GPIO_PULL_UP | GPIO_ACTIVE_HIGH)>;
+			gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
 			label = "Door reed switch";
 			zephyr,code = <INPUT_KEY_1>;
 		};
@@ -33,6 +33,14 @@
 	zephyr,user {
 		io-channels = <&adc 0>;
 	};
+};
+
+&gpio0 {
+	sense-edge-mask = <0x00100000>; /* BIT(20): function button P0.20 */
+};
+
+&gpio1 {
+	sense-edge-mask = <0x00000001>; /* BIT(0): reed switch P1.00 */
 };
 
 &adc {
